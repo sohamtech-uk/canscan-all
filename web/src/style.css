@@ -1,0 +1,248 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  background: #f3f6f4;
+  color: #162e2a;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 1020px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+header {
+  background: #17483f;
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+}
+header h1 {
+  margin: 0.25rem 0;
+  font-size: 2.35rem;
+}
+header p {
+  margin: 0.5rem 0;
+}
+.picker {
+  max-width: 240px;
+  margin-top: 1.4rem;
+}
+h2 {
+  font-size: 1.85rem;
+  margin-bottom: 0;
+}
+h3 {
+  margin-top: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+section {
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #c9d6d2;
+  border-radius: 8px;
+}
+ol,
+ul {
+  padding-left: 1.4rem;
+}
+li {
+  padding-bottom: 1rem;
+}
+li p {
+  margin: 0.3rem 0;
+}
+li strong,
+small {
+  display: block;
+}
+small,
+footer {
+  color: #425953;
+}
+label {
+  display: block;
+  font-weight: 600;
+}
+select,
+button {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+select {
+  display: block;
+  width: 100%;
+  margin: 0.35rem 0 0.9rem;
+  border: 1px solid #889b95;
+  background: white;
+  color: inherit;
+}
+button {
+  background: #17483f;
+  border: 0;
+  color: white;
+  padding: 0.7rem 1.1rem;
+}
+footer {
+  margin: 1.3rem 0;
+}
+.next-case {
+  margin-top: 1rem;
+}
+@media (max-width: 680px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 1rem auto;
+  }
+}
+
+.workbench-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1rem 0;
+  border-bottom: 1px solid #b8cbc4;
+}
+.workbench-nav a {
+  color: #23594e;
+  padding: 0.65rem 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.workbench-nav a[aria-current="page"] {
+  color: #123e34;
+  border-bottom: 3px solid #26705c;
+}
+.blood-workbench h2 {
+  margin: 1.3rem 0 0.35rem;
+}
+.blood-workbench > p {
+  max-width: 72ch;
+}
+.blood-controls,
+.blood-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.blood-controls {
+  margin: 1.25rem 0;
+}
+.blood-controls label {
+  min-width: 11rem;
+}
+.blood-heading {
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+.blood-heading h3,
+.blood-panel h4 {
+  margin: 0;
+}
+.blood-heading p,
+.blood-panel p {
+  margin: 0.3rem 0 0.55rem;
+}
+.secondary {
+  background: white;
+  color: #23594e;
+  border: 1px solid #78958c;
+}
+.blood-section {
+  margin: 0.9rem 0;
+  padding: 1.15rem;
+}
+.blood-section .blood-heading {
+  margin: 0;
+}
+.blood-chart {
+  width: 100%;
+  height: 158px;
+  display: block;
+  background: #f4f8f6;
+  border-radius: 0.4rem;
+}
+.blood-caption,
+.blood-panel p {
+  color: #415d56;
+  font-size: 0.92rem;
+}
+.blood-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.blood-workbench table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 640px;
+}
+.blood-workbench caption {
+  text-align: left;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+.blood-workbench th,
+.blood-workbench td {
+  text-align: left;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid #d6e1dd;
+  vertical-align: top;
+}
+.blood-workbench thead {
+  background: #edf4f0;
+}
+.blood-workbench td,
+.blood-workbench tbody th {
+  font-variant-numeric: tabular-nums;
+}
+.blood-workbench small {
+  font-size: 0.8rem;
+}
+.lab-flag {
+  display: block;
+  color: #783a14;
+}
+.blood-panel {
+  border-top: 1px solid #d6e1dd;
+  padding: 0.85rem 0;
+}
+.blood-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.blood-panel li {
+  padding-bottom: 0.2rem;
+}
+@media (max-width: 680px) {
+  .blood-section {
+    padding: 0.75rem;
+  }
+  .blood-controls label {
+    min-width: 0;
+    flex: 1;
+  }
+  .blood-heading {
+    align-items: flex-start;
+  }
+}
+.software-notices {
+  margin: 1rem auto;
+  max-width: 1020px;
+  padding: 0 1.25rem;
+  color: #425953;
+  font-size: 0.8rem;
+}
+.software-notices pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
