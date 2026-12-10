@@ -1,0 +1,12 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: canscan-synthetic-coverage-check
+experiment_name: canscan-feasibility
+code: ./job
+command: python -m unittest -v test_coverage
+environment: azureml:canscan-python:1
+compute: azureml:canscan-cpu
+resources:
+  instance_count: 1
+limits:
+  timeout: 600
