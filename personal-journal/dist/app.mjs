@@ -1,4 +1,5 @@
 import { measures, statuses, noteSources, validate, previous, change, rangeText, parseReadings, encodeJournal, readJournal } from "./journal.mjs";
+import { backtestHistory, fictionalHistory } from "./history-study.mjs";
 
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -22,6 +23,38 @@ for(const m of measures){
 for(const status of statuses)option($("status"),status);
 for(const source of noteSources)option($("noteSource"),source);
 function setFileStatus(text){$("fileStatus").textContent=text;}
+function clearStudy() {
+  $("studyOutput").hidden = true;
+  $("studyRows").replaceChildren();
+  $("studyCaption").textContent = "";
+  $("studyStatus").textContent = "";
+  $("journalStudy").disabled = !panels.length;
+}
+
+function showStudy(records, label) {
+  const results = backtestHistory(records);
+  const fmt = new Intl.NumberFormat("en-GB", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  $("studyRows").replaceChildren();
+  const hasScores = results.some(result => result.modelMae !== null);
+  $("studyStatus").textContent = hasScores
+    ? label + " · Average absolute errors are shown in the unit beside each count. Lower is better."
+    : label + " · There are too few comparable readings to report an average error yet.";
+  $("studyCaption").textContent = label + " · " + records.length + (records.length === 1 ? " panel" : " panels");
+  for (const result of results) {
+    const measure = measures.find(item => item.key === result.key);
+    const row = node("tr");
+    const heading = node("th", measure.name);
+    heading.scope = "row";
+    heading.append(node("small", result.key === "hb" ? "g/L" : "×10⁹/L"));
+    row.append(heading, node("td", String(result.scored)),
+      node("td", result.repeatMae === null ? "Too few" : fmt.format(result.repeatMae)),
+      node("td", result.modelMae === null ? "Too few" : fmt.format(result.modelMae)));
+    $("studyRows").append(row);
+  }
+  $("studyOutput").hidden = false;
+}
+$("exampleStudy").onclick = () => showStudy(fictionalHistory(), "Fictional history");
+$("journalStudy").onclick = () => showStudy(panels, "Your journal history");
 function resetForm(){
   editing=null;$("entry").reset();$("formTitle").textContent="New blood panel";$("submit").textContent="Show results";
   $("cancel").hidden=true;$("error").textContent="";$("pasteStatus").textContent="";
@@ -79,7 +112,7 @@ $("entry").addEventListener("submit",e=>{
       if(panels.length>=2000) throw Error("This journal holds up to 2,000 panels. Start a new journal to record more.");
       panels.push(p);
     }
-    dirty=true;resetForm();showPanel(p,true);setFileStatus("");
+    dirty=true;resetForm();clearStudy();showPanel(p,true);setFileStatus("");
   }catch(error){$("error").textContent=error.message;}
 });
 $("fill").onclick=()=>{
@@ -118,7 +151,7 @@ $("file").onchange=async()=>{
     if(f.size>4*1024*1024)throw Error("This file is too large for a personal journal.");
     const loaded=readJournal(await f.text());
     if(panels.length && !confirm("Replace the journal currently open in this tab? Download it first if you want to keep it."))return;
-    panels=loaded;dirty=false;selected=null;resetForm();$("results").hidden=true;drawHistory();
+    panels=loaded;dirty=false;selected=null;resetForm();clearStudy();$("results").hidden=true;drawHistory();
     if(panels.length){const latest=[...panels].sort((a,b)=>b.date.localeCompare(a.date))[0];showPanel(latest,true);}
     setFileStatus("Opened "+panels.length+" panels on this device.");
   }catch{setFileStatus("The file could not be opened as a valid canscan-all journal. Your existing entries are unchanged.");}

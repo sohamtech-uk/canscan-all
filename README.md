@@ -1,10 +1,10 @@
 # canscan-all
 
-A browser-based blood count journal and a research workbench for earlier recognition of childhood leukaemia. The journal accepts haemoglobin, white blood cells, neutrophils and platelets, records units and dates, and compares consecutive panels. The public interface also presents held-out results from a real longitudinal blood-count forecasting experiment.
+A browser-based blood count journal and a research workbench for earlier recognition of childhood leukaemia. The journal accepts haemoglobin, white blood cells, neutrophils and platelets, records units and dates, and compares consecutive panels. Two studies measure how accurately machine learning can forecast the next recorded count from one or two blood panels.
 
 ## Open the application
 
-[Open the public blood count journal](https://canscan-all.vercel.app/) · [View the research results](https://canscan-all.vercel.app/research.html)
+[Open the public blood count journal](https://canscan-all.vercel.app/) · [One-panel study](https://canscan-all.vercel.app/first-panel.html) · [Two-panel study](https://canscan-all.vercel.app/research.html)
 
 To run the same interface locally, use Python 3 from the repository root.
 
@@ -14,9 +14,11 @@ python -m http.server 8000 --bind 127.0.0.1 --directory personal-journal/dist
 
 Open [the journal](http://127.0.0.1:8000/). The static files in `personal-journal/dist` require no installation or backend. Values stay in the browser tab. Download a journal before refreshing or leaving and reopen it on your own device for a later entry. The study shows aggregate results. It does not offer a personal leukaemia or relapse score.
 
+Choose **Try fictional history** to run a model immediately in the browser. **Test my journal history** uses a person's existing dated readings to compare a local ridge regression with repeating the previous count. The display reports errors on past measurements. The foundation-model comparison runs separately on the research cohort.
+
 ## Reproduce the machine learning
 
-The [serial-count experiment](research/serial_counts/README.md) trains and compares carry-forward, regularised linear regression, histogram gradient boosting and CatBoost. The data publisher supplies the input workbook under its own licence. The program checks the release hash, reserves whole patients for validation and testing, and writes an aggregate evaluation. [Read the methods and instructions](research/serial_counts/README.md).
+The one-panel study compares seven approaches, including CatBoost, the TabICLv2 foundation model, and an equal-weight average of their forecasts. It tests accuracy and the coverage of 90% prediction intervals in people excluded from the two-panel study. The earlier experiment compares four model families on repeat measurements. Both runners verify their inputs and return aggregate metrics. [Methods and reproduction instructions](research/serial_counts/README.md).
 
 The historical cell-image baseline, cohort validator and synthetic texture generator are in `canscan/`. See [source attribution](SOURCE-NOTICE.md). With Python 3.12 and the research dependencies installed, run `python -m canscan.synthetic research-data/texture-demo` followed by `python -m canscan.experiment research-data/texture-demo configs/smoke.json runs/texture-demo`. Outputs are local research artefacts.
 

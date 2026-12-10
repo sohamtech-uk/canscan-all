@@ -60,6 +60,10 @@ function standard(key,row) {
   const divisor=row.unit==="cells/µL" ? 1000n : 1n;
   return (BigInt(whole)*1000000n+BigInt(frac.padEnd(6,"0")))*1000n*scale/divisor;
 }
+export function canonicalValue(key, row) {
+  const scaled = standard(key, row);
+  return scaled === null ? null : Number(scaled) / 1e9;
+}
 function decimal(n) {
   const value=n<0n ? -n : n;
   const frac=(value%1000000000n).toString().padStart(9,"0").replace(/0+$/,"");

@@ -34,8 +34,8 @@ def read_release(path):
     return frame
 
 
-def make_examples(frame):
-    """One window per person; the first draw on each observed date defines that day."""
+def daily_observations(frame):
+    """Keep each day's earliest draw, marking ambiguous or unusable readings missing."""
     frame = frame.copy()
     frame["collected"] = pd.to_datetime(frame["collected"], errors="raise")
     if frame[["person", "collected"]].isna().any().any():
@@ -50,6 +50,12 @@ def make_examples(frame):
     daily.drop_duplicates(["person", "day"], inplace=True)
     values = daily[list(COUNTS)].apply(pd.to_numeric, errors="raise")
     daily[list(COUNTS)] = values.where(np.isfinite(values) & (values >= 0))
+    return daily
+
+
+def make_examples(frame):
+    """One three-date window per person for the original two-panel study."""
+    daily = daily_observations(frame)
     grouped = daily.groupby("person", sort=False)
     previous = grouped[list(COUNTS)].shift(1).add_prefix("prior_")
     following = grouped[list(COUNTS)].shift(-1).add_prefix("target_")
