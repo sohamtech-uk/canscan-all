@@ -6,14 +6,25 @@ header{display:flex;align-items:center;justify-content:space-between;padding:1re
 .research .card { margin-bottom: 1rem; }
 .research p { max-width: 78ch; margin: .65rem 0; }
 .research a { color: #205f50; }
-.research table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; font-variant-numeric: tabular-nums; }
-.research caption { text-align: left; color: #49645b; margin: .75rem 0; }
-.research th, .research td { padding: .7rem .6rem; border-bottom: 1px solid #d5e2db; vertical-align: top; }
-.research thead { background: #edf5ef; }
-.research td small, .research th small { display: block; font-weight: 400; color: #48635c; }
+:is(.research,.history-study) table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; font-variant-numeric: tabular-nums; }
+:is(.research,.history-study) caption { text-align: left; color: #49645b; margin: .75rem 0; }
+:is(.research,.history-study) :is(th,td) { padding: .7rem .6rem; border-bottom: 1px solid #d5e2db; vertical-align: top; }
+:is(.research,.history-study) thead { background: #edf5ef; }
+:is(.research,.history-study) :is(td,th) small { display: block; font-weight: 400; color: #48635c; }
+.history-study { margin: 1.25rem 0; }
+.history-study p { max-width: 76ch; margin: .65rem 0; }
+.history-study .actions { flex-wrap: wrap; }
+.history-study #studyStatus:not(:empty) { margin: 1rem 0 .5rem; }
 .research details { margin-top: .45rem; }
+.research .studies { display: inline-flex; flex-wrap: wrap; padding: .25rem; margin-bottom: 1.25rem; gap: .2rem; background: #e4eee8; border-radius: .65rem; }
+.studies a { padding: .45rem .85rem; border-radius: .45rem; text-decoration: none; font-weight: 650; }
+.studies a[aria-current="page"] { background: #174f40; color: #fff; }
+.studies a:hover { text-decoration: underline; }
+.materials { padding-left: 1.4rem; }
+.materials li { margin: .35rem 0; }
 .table-scroll { overflow-x: auto; }
 @media (max-width: 760px) {
   header nav { flex-wrap: wrap; }
   .table-scroll table { min-width: 620px; }
+  .research details .table-scroll table { min-width: 0; }
 }

@@ -1,0 +1,201 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.15674541",
+  "source_sha256": "3f20282943ecaa7ce1936209ec9ad2273a0946da9b492dffc7f79b93f45ceef4",
+  "checkpoint_revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+  "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+  "seed": 20261210,
+  "previous_study_people_excluded": 39627,
+  "participants": {
+    "training": 8655,
+    "validation": 2596,
+    "calibration": 2597,
+    "test": 3462
+  },
+  "results": {
+    "hb": {
+      "selected": "TabICLv2 on change",
+      "established_reference": "CatBoost",
+      "unit": "g/L",
+      "validation_mae": {
+        "Carry forward": 9.289291217257318,
+        "Ridge": 7.824867877922115,
+        "Histogram gradient boosting": 7.879673960393821,
+        "CatBoost": 7.799870266089699,
+        "CatBoost on change": 7.7859452014109465,
+        "TabICLv2 on change": 7.7519115963592,
+        "CatBoost and TabICLv2 average": 7.759600190810097
+      },
+      "test_mae": 7.361795030564397,
+      "comparisons": {
+        "Carry forward": {
+          "mae": 8.83795493934142,
+          "mae_reduction": 1.4761599087770243,
+          "paired_95pct_interval": [
+            1.3143840976192867,
+            1.6527613187889911
+          ]
+        },
+        "CatBoost": {
+          "mae": 7.41223629092457,
+          "mae_reduction": 0.05044126036017323,
+          "paired_95pct_interval": [
+            0.019678028972194762,
+            0.08199572657791382
+          ]
+        }
+      },
+      "intervals": {
+        "target_coverage": 0.9,
+        "coverage": 0.9133448873483535,
+        "mean_width": 32.16179789896303,
+        "bands": [
+          {
+            "band": "Lower third",
+            "people": 1131,
+            "coverage": 0.9098143236074271,
+            "mean_width": 31.26273250579834
+          },
+          {
+            "band": "Middle third",
+            "people": 1181,
+            "coverage": 0.9153259949195597,
+            "mean_width": 32.262325286865234
+          },
+          {
+            "band": "Upper third",
+            "people": 1150,
+            "coverage": 0.9147826086956522,
+            "mean_width": 32.942771911621094
+          }
+        ]
+      }
+    },
+    "wbc": {
+      "selected": "TabICLv2 on change",
+      "established_reference": "CatBoost",
+      "unit": "×10⁹/L",
+      "validation_mae": {
+        "Carry forward": 2.6072804314329736,
+        "Ridge": 2.3871525363845065,
+        "Histogram gradient boosting": 2.260267648633002,
+        "CatBoost": 2.24968610106858,
+        "CatBoost on change": 2.2491280135516853,
+        "TabICLv2 on change": 2.23259461306334,
+        "CatBoost and TabICLv2 average": 2.2386406432782193
+      },
+      "test_mae": 2.135818630241714,
+      "comparisons": {
+        "Carry forward": {
+          "mae": 2.5516175621028307,
+          "mae_reduction": 0.4157989318611166,
+          "paired_95pct_interval": [
+            0.35400225362856136,
+            0.47918465209907485
+          ]
+        },
+        "CatBoost": {
+          "mae": 2.1599825340741163,
+          "mae_reduction": 0.024163903832401936,
+          "paired_95pct_interval": [
+            0.0052865117219543754,
+            0.04407454484945833
+          ]
+        }
+      },
+      "intervals": {
+        "target_coverage": 0.9,
+        "coverage": 0.9078567302137492,
+        "mean_width": 9.543776512197647,
+        "bands": [
+          {
+            "band": "Lower third",
+            "people": 1190,
+            "coverage": 0.9159663865546218,
+            "mean_width": 7.851044806622658
+          },
+          {
+            "band": "Middle third",
+            "people": 1123,
+            "coverage": 0.8940338379341051,
+            "mean_width": 8.546930932998658
+          },
+          {
+            "band": "Upper third",
+            "people": 1149,
+            "coverage": 0.9129677980852916,
+            "mean_width": 12.271198892593382
+          }
+        ]
+      }
+    },
+    "plt": {
+      "selected": "TabICLv2 on change",
+      "established_reference": "Ridge",
+      "unit": "×10⁹/L",
+      "validation_mae": {
+        "Carry forward": 29.24576271186441,
+        "Ridge": 25.89566663178661,
+        "Histogram gradient boosting": 26.192153842302748,
+        "CatBoost": 26.417308970919557,
+        "CatBoost on change": 25.643323727508317,
+        "TabICLv2 on change": 25.58174908960178,
+        "CatBoost and TabICLv2 average": 25.58469891335747
+      },
+      "test_mae": 25.921545988352296,
+      "comparisons": {
+        "Carry forward": {
+          "mae": 28.893991912189485,
+          "mae_reduction": 2.972445923837191,
+          "paired_95pct_interval": [
+            2.4322898783474076,
+            3.4837693284686972
+          ]
+        },
+        "Ridge": {
+          "mae": 26.42123605919651,
+          "mae_reduction": 0.4996900708442132,
+          "paired_95pct_interval": [
+            0.3211784221028325,
+            0.692609336883728
+          ]
+        }
+      },
+      "intervals": {
+        "target_coverage": 0.9,
+        "coverage": 0.8965915655690352,
+        "mean_width": 104.78818468066876,
+        "bands": [
+          {
+            "band": "Lower third",
+            "people": 1163,
+            "coverage": 0.9114359415305245,
+            "mean_width": 88.70252102690326
+          },
+          {
+            "band": "Middle third",
+            "people": 1155,
+            "coverage": 0.8891774891774892,
+            "mean_width": 94.66311264038086
+          },
+          {
+            "band": "Upper third",
+            "people": 1144,
+            "coverage": 0.888986013986014,
+            "mean_width": 131.36343383789062
+          }
+        ]
+      }
+    }
+  },
+  "python": "3.12.16",
+  "packages": {
+    "tabicl": "2.2.1",
+    "torch": "2.14.1+cpu",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "threadpoolctl": "3.6.0"
+  }
+}

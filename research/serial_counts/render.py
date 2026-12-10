@@ -8,6 +8,15 @@ from pathlib import Path
 NAMES = {"hb": "Haemoglobin", "wbc": "White blood cells", "plt": "Platelets"}
 
 
+def study_navigation(current):
+    pages = (("one", "./first-panel.html", "One blood panel"), ("two", "./research.html", "Two blood panels"))
+    links = []
+    for key, path, label in pages:
+        active = ' aria-current="page"' if key == current else ""
+        links.append(f'<a href="{path}"{active}>{label}</a>')
+    return '<nav class="studies" aria-label="Forecasting studies">' + "".join(links) + '</nav>'
+
+
 def render(report):
     totals = report["participants"]
     rows = []
@@ -36,7 +45,7 @@ content="default-src 'self'; script-src 'none'; style-src 'self'; connect-src 'n
 <body><header><div class="brand"><span class="mark" aria-hidden="true">c</span><strong>canscan-all</strong></div>
 <nav aria-label="Application"><a class="demo-link" href="./index.html">Blood count journal</a></nav></header>
 <main class="research"><div class="intro"><h1>Research results</h1>
-<p>Can two earlier blood panels improve an estimate of the next measured count?</p></div>
+<p>Can two earlier blood panels improve an estimate of the next measured count?</p></div>{study_navigation("two")}
 <section class="card"><h2>Errors on held-out people</h2>
 <p>We compared each selected model with carrying the latest result forward. Mean absolute error is the average distance
 between an estimate and the next measurement. Lower is better. Each row uses the unit shown beside its blood count.</p>

@@ -18,6 +18,8 @@ web/dist-replay/
 *.pt
 *.onnx
 *.cbm
+*.ckpt
+*.safetensors
 *.pkl
 *.joblib
 *.eml
