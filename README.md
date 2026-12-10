@@ -4,7 +4,9 @@ A browser-based blood count journal and a research workbench for earlier recogni
 
 ## Open the application
 
-Run the public interface from the repository root with Python 3:
+[Open the public blood count journal](https://canscan-all.vercel.app/) · [View the research results](https://canscan-all.vercel.app/research.html)
+
+To run the same interface locally, use Python 3 from the repository root.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory personal-journal/dist
